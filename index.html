@@ -7,8 +7,8 @@
   <title>日下部電気音響 | イベント音響・PA・機材レンタル</title>
   <meta name="description" content="岐阜県の飛騨・東濃を拠点に、東海・北陸付近のイベント音響、PAオペレート、音響機材レンタルに対応しています。オペレーターのみ30,000円〜／日、オペレーター＋機材持ち込み50,000円〜（ともに税別）。">
   <meta name="theme-color" content="#111317">
-  <link rel="stylesheet" href="assets/site.css?v=estimate-1">
-  <script type="module" src="assets/estimate.js?v=20261226-4"></script>
+  <link rel="stylesheet" href="assets/site.css?v=estimate-2">
+  <script type="module" src="assets/estimate.js?v=20261226-5"></script>
 </head>
 <body>
   <header class="header">
@@ -70,7 +70,7 @@
       <div class="section">
         <div class="section-label" lang="en">Estimate</div>
         <h2 id="estimate-title">概算見積もり</h2>
-        <p class="intro">オペレーター1名を基本に、必要に応じてステージスタッフを追加できます。お名前や連絡先の入力は不要です。</p>
+        <p class="intro">入場無料のイベントは、条件を選ぶと税込の概算がわかります。有料公演は個別にお見積もりします。</p>
         <div class="estimate-layout" id="estimate-layout" hidden>
           <form id="estimate-form" autocomplete="off">
             <fieldset class="estimate-field">
@@ -104,6 +104,11 @@
                   <option value="1000">501〜1,000人</option>
                   <option value="more">1,001人以上</option>
                 </select>
+                <div class="estimate-count" id="audience-details" hidden>
+                  <label for="audience-count">想定人数（1日あたり）</label>
+                  <input type="text" id="audience-count" name="audienceCount" inputmode="numeric" value="1500" aria-describedby="audience-error"><span>人</span>
+                  <p class="estimate-error" id="audience-error" hidden></p>
+                </div>
               </div>
             </div>
             <fieldset class="estimate-field">
@@ -113,6 +118,18 @@
                 <label><input type="radio" name="days" value="2"><span>2日</span></label>
                 <label><input type="radio" name="days" value="3"><span>3日</span></label>
                 <label><input type="radio" name="days" value="4"><span>4日以上</span></label>
+              </div>
+              <div class="estimate-count" id="day-details" hidden>
+                <label for="day-count">実際の拘束日数</label>
+                <input type="text" id="day-count" name="dayCount" inputmode="numeric" value="4" aria-describedby="day-error"><span>日</span>
+                <p class="estimate-error" id="day-error" hidden></p>
+              </div>
+            </fieldset>
+            <fieldset class="estimate-field" id="installation-details" hidden>
+              <legend>機材の設置<span class="estimate-hint">未定の場合は「毎日設営・撤収」</span></legend>
+              <div class="estimate-options">
+                <label><input type="radio" name="installation" value="stay" checked><span>同じ会場に据え置き</span></label>
+                <label><input type="radio" name="installation" value="daily"><span>毎日設営・撤収</span></label>
               </div>
             </fieldset>
             <fieldset class="estimate-field">
@@ -130,6 +147,7 @@
                 <label><input type="radio" name="staff" value="2"><span>2名</span></label>
                 <label><input type="radio" name="staff" value="3"><span>3名</span></label>
               </div>
+              <p id="staff-minimum" role="status" hidden></p>
             </fieldset>
             <div class="estimate-pair">
               <fieldset class="estimate-field">
@@ -159,6 +177,7 @@
               <p id="estimate-plan"></p>
               <p id="estimate-setup"></p>
               <p id="estimate-staff"></p>
+              <p id="estimate-installation" hidden></p>
               <p id="estimate-event"></p>
             </div>
             <p id="estimate-scope"></p>

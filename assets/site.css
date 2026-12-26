@@ -302,6 +302,7 @@ a:focus-visible { outline: 2px solid #d05a60; outline-offset: 5px; }
   opacity: 0;
 }
 .estimate-options span,
+.estimate-count input,
 .estimate-field select {
   background: var(--white);
   border: 1px solid #bbb7b0;
@@ -331,13 +332,40 @@ a:focus-visible { outline: 2px solid #d05a60; outline-offset: 5px; }
   font-weight: 750;
 }
 .estimate-field select { width: 100%; padding: 0 8px; }
+.estimate-options input:disabled + span {
+  background: transparent;
+  color: #74767c;
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+.estimate-count {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.estimate-count input {
+  width: 6em;
+  padding: 0 10px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  cursor: text;
+}
+.estimate-count input[aria-invalid="true"] { border-color: var(--accent); }
+.estimate-error, #staff-minimum { font-size: 13px; color: var(--accent-dark); margin: 0; }
+.estimate-error { grid-column: 1 / -1; }
+#staff-minimum { margin-top: 6px; }
 .estimate button { background: none; padding: 0; border: 0; font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-.estimate button:focus-visible, .estimate-field select:focus-visible, .estimate-options input:focus-visible + span {
+.estimate-count input:focus-visible, .estimate button:focus-visible, .estimate-field select:focus-visible, .estimate-options input:focus-visible + span {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 .estimate-reset { justify-self: end; color: #50535a; min-height: 36px; }
 .estimate-result {
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: clamp(22px, 2.6vw, 34px);
   color: #fff;
   border-radius: 6px;
@@ -354,7 +382,8 @@ a:focus-visible { outline: 2px solid #d05a60; outline-offset: 5px; }
   line-height: 1.25;
 }
 .estimate-amount strong { font-size: clamp(36px, 4.2vw, 52px); font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
-.estimate-amount span { font-size: 16px; }
+.estimate-amount strong.long-amount { font-size: clamp(27px, 6.8vw, 38px); }
+.estimate-amount span { font-size: 16px; white-space: nowrap; }
 #estimate-note, #estimate-scope { font-size: 14px; color: #d3d5d9; }
 .estimate-summary { padding: 15px 0; margin: 18px 0; border-block: 1px solid #444750; font-size: 14px; }
 .estimate-summary p + p { margin-top: 4px; }
