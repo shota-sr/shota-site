@@ -2,12 +2,13 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <!-- Revision: equipment-20261226 -->
+  <!-- Revision: estimate-20261226 -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>日下部電気音響 | イベント音響・PA・機材レンタル</title>
   <meta name="description" content="岐阜県の飛騨・東濃を拠点に、東海・北陸付近のイベント音響、PAオペレート、音響機材レンタルに対応しています。オペレーターのみ30,000円〜／日、オペレーター＋機材持ち込み50,000円〜（ともに税別）。">
   <meta name="theme-color" content="#111317">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=estimate-1">
+  <script type="module" src="assets/estimate.js"></script>
 </head>
 <body>
   <header class="header">
@@ -15,6 +16,7 @@
       <a class="brand" href="#top">日下部電気音響</a>
       <nav class="nav" aria-label="メインナビゲーション">
         <a href="#service">業務内容</a>
+        <a href="#estimate">概算見積もり</a>
         <a href="#equipment">所有機材</a>
         <a href="#area">対応地域</a>
         <a href="blog/">ブログ</a>
@@ -34,7 +36,8 @@
           <p class="starting-price"><span>オペレーター＋機材持ち込み</span><span class="price-amount"><strong>50,000円〜</strong><small>（税別）</small></span></p>
         </div>
         <div class="actions">
-          <a class="button button-primary" href="tel:09019861360">お電話でのお問い合わせ</a>
+          <a class="button button-primary estimate-link" href="#estimate">概算見積もりを試す<span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="tel:09019861360">お電話でのお問い合わせ</a>
           <a class="button button-secondary" href="mailto:kusakabeonkyo@gmail.com">メールでのお問い合わせ</a>
         </div>
       </div>
@@ -61,6 +64,103 @@
           <dd>無料〜</dd>
         </div>
       </dl>
+    </section>
+
+    <section class="estimate" id="estimate" aria-labelledby="estimate-title">
+      <div class="section">
+        <div class="section-label" lang="en">Estimate</div>
+        <h2 id="estimate-title">概算見積もり</h2>
+        <p class="intro">条件を選ぶと、オペレーター1名で伺う場合の目安がわかります。お名前や連絡先の入力は不要です。</p>
+        <div class="estimate-layout" id="estimate-layout" hidden>
+          <form id="estimate-form" autocomplete="off">
+            <fieldset class="estimate-field">
+              <legend>ご依頼内容</legend>
+              <div class="estimate-options">
+                <label><input type="radio" name="plan" value="equipment" checked><span>機材持ち込み</span></label>
+                <label><input type="radio" name="plan" value="operator"><span>オペレーターのみ</span></label>
+              </div>
+            </fieldset>
+            <div class="estimate-pair estimate-selects">
+              <div class="estimate-field">
+                <label for="event-type">催事内容</label>
+                <select id="event-type" name="eventType">
+                  <option value="speech">式典・講演会・司会</option>
+                  <option value="community">地域のお祭り</option>
+                  <option value="dance">ダンス</option>
+                  <option value="karaoke">カラオケ</option>
+                  <option value="acoustic">弾き語り</option>
+                  <option value="band">バンド演奏</option>
+                  <option value="festival">音楽フェス</option>
+                  <option value="other">その他・複合イベント</option>
+                </select>
+              </div>
+              <div class="estimate-field">
+                <label for="audience">来場者数（1日あたり）</label>
+                <select id="audience" name="audience">
+                  <option value="50">50人以下</option>
+                  <option value="100">51〜100人</option>
+                  <option value="300">101〜300人</option>
+                  <option value="500">301〜500人</option>
+                  <option value="1000">501〜1,000人</option>
+                  <option value="more">1,001人以上</option>
+                </select>
+              </div>
+            </div>
+            <fieldset class="estimate-field">
+              <legend>拘束日数<span class="estimate-hint">本番・リハーサルの日数</span></legend>
+              <div class="estimate-options estimate-days">
+                <label><input type="radio" name="days" value="1" checked><span>1日</span></label>
+                <label><input type="radio" name="days" value="2"><span>2日</span></label>
+                <label><input type="radio" name="days" value="3"><span>3日</span></label>
+                <label><input type="radio" name="days" value="4"><span>4日以上</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="estimate-field">
+              <legend>前日夜の仕込み<span class="estimate-hint">上の日数には含めません</span></legend>
+              <div class="estimate-options">
+                <label><input type="radio" name="setup" value="no" checked><span>なし</span></label>
+                <label><input type="radio" name="setup" value="yes"><span>あり</span></label>
+              </div>
+            </fieldset>
+            <div class="estimate-pair">
+              <fieldset class="estimate-field">
+                <legend>会場</legend>
+                <div class="estimate-options">
+                  <label><input type="radio" name="venue" value="indoor" checked><span>屋内</span></label>
+                  <label><input type="radio" name="venue" value="outdoor"><span>屋外</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="estimate-field">
+                <legend>入場料</legend>
+                <div class="estimate-options">
+                  <label><input type="radio" name="admission" value="free" checked><span>無料</span></label>
+                  <label><input type="radio" name="admission" value="paid"><span>有料</span></label>
+                </div>
+              </fieldset>
+            </div>
+            <button class="estimate-reset" type="reset">条件をリセット</button>
+          </form>
+          <div class="estimate-result">
+            <div role="status" aria-live="polite" aria-atomic="true">
+              <h3 id="estimate-label">ご予算の目安</h3>
+              <p class="estimate-amount"><strong id="estimate-amount"></strong><span id="estimate-unit">円（税込）</span></p>
+              <p id="estimate-note"></p>
+            </div>
+            <div class="estimate-summary">
+              <p id="estimate-plan"></p>
+              <p id="estimate-setup"></p>
+              <p id="estimate-event"></p>
+            </div>
+            <p id="estimate-scope"></p>
+            <a id="estimate-mail" class="button button-primary" href="mailto:kusakabeonkyo@gmail.com">この内容で問い合わせる</a>
+            <p class="estimate-mail-note">メールアプリが開きます。開催日と会場をご記入ください。</p>
+            <button id="estimate-copy" type="button">見積もり内容をコピー</button>
+            <span id="copy-state" role="status"></span>
+            <textarea id="estimate-text" aria-label="選択内容と見積もり結果" readonly rows="6" hidden></textarea>
+          </div>
+        </div>
+        <p id="estimate-fallback">試算にはJavaScriptが必要です。<a href="#contact">お電話・メールでのご相談</a>も承ります。</p>
+      </div>
     </section>
 
     <section class="section" id="equipment" aria-labelledby="equipment-heading">

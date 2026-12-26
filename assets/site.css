@@ -258,3 +258,142 @@ a:focus-visible { outline: 2px solid #d05a60; outline-offset: 5px; }
   .blog-hero .hero-inner { min-height: 240px; padding: 40px 0; }
   .blog-empty { padding: 22px 18px; }
 }
+
+/* 概算見積もり */
+.estimate-link span { margin-left: 14px; font-size: 18px; line-height: 1; }
+#estimate, #service, #area, #contact { scroll-margin-top: 64px; }
+.estimate {
+  background: #ebe8e2;
+  border-block: 1px solid var(--line);
+  margin-bottom: 58px;
+}
+.estimate [hidden] { display: none; }
+.estimate .intro { max-width: none; }
+.estimate-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr);
+  align-items: start;
+  gap: clamp(30px, 5vw, 72px);
+  margin-top: 28px;
+}
+#estimate-form { display: grid; gap: 18px; min-width: 0; }
+.estimate-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.estimate-field { margin: 0; padding: 0; border: 0; min-width: 0; }
+.estimate-field legend,
+.estimate-field > label {
+  display: block;
+  padding: 0;
+  margin-bottom: 7px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.estimate-hint { font-weight: 400; font-size: 13px; color: #565961; margin-left: 10px; }
+.estimate-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.estimate-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.estimate-options label { position: relative; cursor: pointer; display: grid; }
+.estimate-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.estimate-options span,
+.estimate-field select {
+  background: var(--white);
+  border: 1px solid #bbb7b0;
+  border-radius: 4px;
+  color: var(--ink);
+  min-height: 46px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.estimate-options span {
+  display: flex;
+  padding: 6px 4px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+.estimate-options label:hover span, .estimate-field select:hover { border-color: var(--accent); }
+.estimate-options input:checked + span {
+  color: var(--accent-dark);
+  background: #fff7f6;
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 750;
+}
+.estimate-field select { width: 100%; padding: 0 8px; }
+.estimate button { background: none; padding: 0; border: 0; font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.estimate button:focus-visible, .estimate-field select:focus-visible, .estimate-options input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.estimate-reset { justify-self: end; color: #50535a; min-height: 36px; }
+.estimate-result {
+  padding: clamp(22px, 2.6vw, 34px);
+  color: #fff;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #20232b, var(--dark));
+}
+.estimate-result h3 { margin: 0; color: #e7abad; font-size: 16px; }
+.estimate-result p { margin: 0; }
+.estimate-result .estimate-amount {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin: 8px 0 12px;
+  line-height: 1.25;
+}
+.estimate-amount strong { font-size: clamp(36px, 4.2vw, 52px); font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
+.estimate-amount span { font-size: 16px; }
+#estimate-note, #estimate-scope { font-size: 14px; color: #d3d5d9; }
+.estimate-summary { padding: 15px 0; margin: 18px 0; border-block: 1px solid #444750; font-size: 14px; }
+.estimate-summary p + p { margin-top: 4px; }
+.estimate-result .button { width: 100%; margin-top: 20px; text-align: center; }
+.estimate-result .estimate-mail-note { font-size: 13px; color: #bfc2c9; margin: 10px 0 2px; }
+#estimate-copy { color: #fff; min-height: 42px; }
+#estimate-copy:focus-visible { outline-color: #e7abad; }
+#copy-state { margin-left: 8px; font-size: 13px; color: #e7abad; }
+#estimate-text { width: 100%; font: inherit; font-size: 16px; margin-top: 8px; }
+#estimate-fallback a { color: var(--accent-dark); text-decoration: underline; }
+@media (max-width: 900px) {
+  .estimate-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 760px) {
+  #estimate, #service, #area, #contact { scroll-margin-top: 90px; }
+  .estimate { margin-bottom: 48px; }
+  .header-inner { position: relative; }
+  .nav a[href="#contact"] { position: absolute; top: 7px; right: 0; color: #fff; }
+  .hero:not(.blog-hero) .actions { width: min(100%, 540px); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .actions .estimate-link { grid-column: 1 / -1; }
+  .actions .button-secondary { padding-inline: 4px; font-size: clamp(12px, 3.5vw, 15px); }
+  .estimate-layout { margin-top: 22px; }
+  .estimate-pair { gap: 12px; }
+  #estimate-form { gap: 16px; }
+  .estimate-options span { font-size: 14px; }
+  .estimate-field legend, .estimate-field > label { font-size: 14px; }
+}
+@media (max-width: 540px) {
+  .estimate-selects { grid-template-columns: 1fr; }
+  .estimate .section { padding: 38px 0; }
+  .estimate-result { padding: 22px 18px; }
+}
+@media (max-width: 380px) {
+  .estimate-options span { font-size: 13px; }
+  .estimate-result .button { padding-inline: 6px; font-size: 15px; }
+}
+@media (forced-colors: active) {
+  .estimate-options input:checked + span { outline: 2px solid Highlight; outline-offset: -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
