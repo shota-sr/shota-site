@@ -9,8 +9,7 @@ const rates = {
   },
   audience: { 50: 0, 100: 5000, 300: 15000, 500: 30000, 1000: null, more: null },
   outdoor: 15000,
-  additionalDay: 0.7,
-  equipmentBudgetFactor: 1.25
+  additionalDay: 0.7
 };
 
 export function calculateEstimate({ plan, eventType, audience, days, setup, staff = '0', venue, admission }) {
@@ -36,12 +35,12 @@ export function calculateEstimate({ plan, eventType, audience, days, setup, staf
   const gear = plan === 'equipment'
     ? rates.equipment[eventType] + rates.audience[audience] + (venue === 'outdoor' ? rates.outdoor : 0)
     : 0;
-  // 連日割引・予算の余裕・千円単位の切り上げは機材費だけに適用。
-  const gearBudget = gear * (1 + rates.additionalDay * (duration - 1)) * rates.equipmentBudgetFactor;
+  // 連日割引と税込千円単位の切り上げは機材費だけに適用。
+  const gearTotal = gear * (1 + rates.additionalDay * (duration - 1));
   const laborWithTax = labor * 110 / 100;
-  const gearWithTax = Math.ceil((gearBudget * 110 / 100) / 1000) * 1000;
+  const gearWithTax = Math.ceil((gearTotal * 110 / 100) / 1000) * 1000;
   const reason = plan === 'equipment'
-    ? '機材費には余裕を持たせています。会場や機材構成によっては、概算を超える場合があります。'
+    ? '表示金額は標準的な機材構成での概算料金です。会場条件や演目内容により変動する場合がございます。'
     : '会場の機材を使用する場合の人件費です。作業内容を伺ったうえで、正式にお見積もりします。';
   return { amount: laborWithTax + gearWithTax, reason };
 }
