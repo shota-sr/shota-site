@@ -1,7 +1,7 @@
 // 概算の基準額（税別・円）。null の条件では金額を提示しない。
 const rates = {
   operator: 30000,
-  setup: 15000,
+  setup: 20000,
   equipment: {
     speech: 20000, community: 45000, dance: 40000, karaoke: 40000,
     acoustic: 35000, band: 60000, festival: null, other: null
