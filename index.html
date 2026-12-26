@@ -8,7 +8,7 @@
   <meta name="description" content="岐阜県の飛騨・東濃を拠点に、東海・北陸付近のイベント音響、PAオペレート、音響機材レンタルに対応しています。オペレーターのみ30,000円〜／日、オペレーター＋機材持ち込み50,000円〜（ともに税別）。">
   <meta name="theme-color" content="#111317">
   <link rel="stylesheet" href="assets/site.css?v=estimate-1">
-  <script type="module" src="assets/estimate.js?v=20261226-2"></script>
+  <script type="module" src="assets/estimate.js?v=20261226-3"></script>
 </head>
 <body>
   <header class="header">
@@ -70,14 +70,14 @@
       <div class="section">
         <div class="section-label" lang="en">Estimate</div>
         <h2 id="estimate-title">概算見積もり</h2>
-        <p class="intro">条件を選ぶと、オペレーター1名で伺う場合の目安がわかります。お名前や連絡先の入力は不要です。</p>
+        <p class="intro">オペレーター1名を基本に、必要に応じてステージスタッフを追加できます。お名前や連絡先の入力は不要です。</p>
         <div class="estimate-layout" id="estimate-layout" hidden>
           <form id="estimate-form" autocomplete="off">
             <fieldset class="estimate-field">
               <legend>ご依頼内容</legend>
               <div class="estimate-options">
                 <label><input type="radio" name="plan" value="equipment" checked><span>機材持ち込み</span></label>
-                <label><input type="radio" name="plan" value="operator"><span>オペレーターのみ</span></label>
+                <label><input type="radio" name="plan" value="operator"><span>会場機材を使用</span></label>
               </div>
             </fieldset>
             <div class="estimate-pair estimate-selects">
@@ -122,6 +122,15 @@
                 <label><input type="radio" name="setup" value="yes"><span>あり</span></label>
               </div>
             </fieldset>
+            <fieldset class="estimate-field">
+              <legend>ステージスタッフ<span class="estimate-hint" id="staff-rate" hidden></span></legend>
+              <div class="estimate-options estimate-days">
+                <label><input type="radio" name="staff" value="0" checked><span>なし</span></label>
+                <label><input type="radio" name="staff" value="1"><span>1名</span></label>
+                <label><input type="radio" name="staff" value="2"><span>2名</span></label>
+                <label><input type="radio" name="staff" value="3"><span>3名</span></label>
+              </div>
+            </fieldset>
             <div class="estimate-pair">
               <fieldset class="estimate-field">
                 <legend>会場</legend>
@@ -149,6 +158,7 @@
             <div class="estimate-summary">
               <p id="estimate-plan"></p>
               <p id="estimate-setup"></p>
+              <p id="estimate-staff"></p>
               <p id="estimate-event"></p>
             </div>
             <p id="estimate-scope"></p>
