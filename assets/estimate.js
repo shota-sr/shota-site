@@ -61,7 +61,8 @@ function setupEstimator() {
     };
     const plan = values.plan === 'equipment' ? 'オペレーター1名＋機材持ち込み' : 'オペレーターのみ（1名・会場機材を使用）';
     const schedule = '拘束' + label('days') + ' ／ 前日夜の仕込み' + label('setup');
-    const event = [label('eventType'), label('venue'), '入場' + label('admission'), label('audience') + '／日'].join(' ・ ');
+    const event = label('eventType') + '（' + label('venue') + '）';
+    const attendance = '入場' + label('admission') + ' ／ 来場者数 ' + label('audience') + '／日';
     const result = hasAmount ? number.format(amount) + '円（税込）' : '個別相談';
     const scope = [
       !hasAmount ? '' : values.plan === 'equipment' ? '機材の設営・調整・撤収を含みます。' : '機材の持ち込みは含みません。',
@@ -76,7 +77,7 @@ function setupEstimator() {
     byId('estimate-note').textContent = reason;
     byId('estimate-plan').textContent = plan;
     byId('estimate-setup').textContent = schedule;
-    byId('estimate-event').textContent = event;
+    byId('estimate-event').innerText = event + '\n' + attendance;
     byId('estimate-scope').textContent = scope;
     byId('estimate-copy').textContent = hasAmount ? '見積もり内容をコピー' : '相談内容をコピー';
     mail.textContent = hasAmount ? 'この内容で問い合わせる' : 'この内容で相談する';
@@ -85,7 +86,7 @@ function setupEstimator() {
     const body = [
       '日下部電気音響 御中', '', '下記の内容で音響のお見積もりをお願いします。', '',
       '【開催日】', '【会場名・所在地】', '【お名前・団体名】', '',
-      '【希望条件】', plan, schedule, event, '',
+      '【希望条件】', plan, schedule, event, attendance, '',
       '【シミュレーターの結果】', hasAmount ? '概算 ' + result : result, '',
       '【その他のご希望】', ''
     ].join('\r\n');
